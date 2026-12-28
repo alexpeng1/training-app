@@ -1,0 +1,30 @@
+{
+ "name": "Training",
+ "short_name": "Training",
+ "description": "What to train next, from your Hevy log.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eff3fa",
+ "theme_color": "#eff3fa",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
