@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g5+rdgl9ezovPEbu9n77TlCeL96VU1Aimw68QZ259Ms='; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.hevyapp.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jgEuA/G0jkVrZDc5KzjpMhJZuuVlZiTF3RJ9ZWojt5Y='; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.hevyapp.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
 <title>Training</title><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#eff3fa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0b111d" media="(prefers-color-scheme:dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Training">
 <style>
@@ -41,7 +41,7 @@ progress{width:100%;height:10px;margin:14px 0 4px;appearance:none;border:0;borde
 <dialog id="notes" aria-labelledby="nt"><header><h2 id="nt" tabindex="-1" autofocus style="outline:0">Settings and notes</h2><button id="shut">Done</button></header><h3>Hevy</h3><div class="hv"><p id="hv" role="status"></p><button id="chk">Check now</button></div>
 <h3>Colours</h3><p class="k"><i style="background:var(--solid)"></i><span><b>Solid blue:</b> well rested, <span id="pr"></span> days or more</span></p><p class="k"><i style="background:var(--pale)"></i><span><b>Soft blue:</b> ready</span></p><p class="k"><i style="background:var(--k)"></i><span><b>Grey:</b> trained yesterday or today</span></p>
 <h3>Main screen</h3><p>Each card shows the main exercise you have left longest. If that one is resting, it shows the next.</p><p>The circle counts from the last time you did any main exercise for that group. Tap the card to see each one.</p><p>The large figure is your best set of up to 15 reps in the last 4 weeks.</p>
-<h3>All muscles</h3><p>Tap a muscle to see its exercises.</p><p><b>Bars:</b> sets in each of the last 12 weeks, with the last 4 in stronger blue. A set counts 1 when the muscle does the main work and half when it helps.</p><p><b>a week:</b> days a week you did that exercise, averaged over 12 weeks. A dash means only once in that time.</p><p><b>best now:</b> your best set of up to 15 reps in the last 4 weeks, or your latest session if you have not done it since.</p><p><b>Beginner, Novice and so on:</b> from Strength Level’s figures for men at your body weight. “Rough” means the score rests on a machine, or on old or thin data.</p><button id="dis">Disconnect Hevy</button></dialog><nav aria-label="Screens"><a href="#main">Main</a><a href="#all">All muscles</a></nav><script>{
+<h3>All muscles</h3><p>Tap a muscle to see its exercises.</p><p><b>Bars:</b> sets in each of the last 12 weeks, with the last 4 in stronger blue. A set counts 1 when the muscle does the main work and half when it helps.</p><p><b>a week:</b> days a week you did that exercise, averaged over 12 weeks. A dash means only once in that time.</p><p><b>best now:</b> your best set of up to 15 reps in the last 4 weeks, or your latest session if you have not done it since.</p><p><b>Level 1 to 10:</b> how your strength compares with men of your body weight on Strength Level. Each level is another 10% of them, so level 4 means stronger than at least 30%. “Rough” means the score rests on a machine, or on old or thin data.</p><button id="dis">Disconnect Hevy</button></dialog><nav aria-label="Screens"><a href="#main">Main</a><a href="#all">All muscles</a></nav><script>{
 let D=null;const PRIORITY=5; // days since an exercise was last done before it counts as well rested
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=s=>Date.UTC(...s.split('-').map((v,i)=>i==1?v-1:+v))/864e5;let now;
@@ -77,7 +77,7 @@ function latest(m){const a=since(m.days);if(a==null)return '';const E=D.ex.filte
 // muscles tapped open on the All muscles screen; they stay open through a redraw or a trip into a group and back, otherwise all start closed
 const opened=new Set();addEventListener('toggle',e=>{const id=e.target.dataset?.m;if(id)opened[e.target.open?'add':'delete'](id)},true);
 function muscle(m,max){const E=uses(m),w=weeks(m),H=D.ex.filter(e=>e.helps.includes(m.id)&&since(e.days)!=null&&since(e.days)<84).map(e=>e.name),t={up:'Strength up '+Math.round(m.trend)+'%',down:'Strength down '+Math.round(-m.trend)+'%'}[m.state];
- return `<details class="mu" data-m="${m.id}"${opened.has(m.id)?' open':''}><summary><div class="mh"><div><h3>${m.name}<svg class="ch" width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l4 4-4 4"/></svg></h3>${m.level?`<small>${m.level}${m.sure?'':' (rough)'}</small>`:''}${t?`<small class="${m.state}">${t}</small>`:''}</div>${bars(w,max)}<div class="sw"><b>${one(sum(w)/12)}</b><small>sets a week</small></div><p class="last"><b>${since(m.days)==null?'Not trained directly yet':cap(say(since(m.days)))}</b>${latest(m)}</p></div></summary>
+ return `<details class="mu" data-m="${m.id}"${opened.has(m.id)?' open':''}><summary><div class="mh"><div><h3>${m.name}<svg class="ch" width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l4 4-4 4"/></svg></h3>${m.level?`<small>Level ${m.level}${m.sure?'':' (rough)'}</small>`:''}${t?`<small class="${m.state}">${t}</small>`:''}</div>${bars(w,max)}<div class="sw"><b>${one(sum(w)/12)}</b><small>sets a week</small></div><p class="last"><b>${since(m.days)==null?'Not trained directly yet':cap(say(since(m.days)))}</b>${latest(m)}</p></div></summary>
  ${E.length?'<div class="ex h"><span>Exercise</span><span>a week</span><b>best now</b></div>':''}${E.map(e=>`<div class="ex"><span>${esc(e.name)}</span><span>${e.n==1?'–':one(e.n/12)}</span><b>${esc(best(e))}</b></div>`).join('')||`<p class="no">No direct exercise in 12 weeks.${H.length?' Helped by '+esc(H.join(', '))+'.':''}</p>`}</details>`}
 function all(){const O=[...D.regions].sort((a,b)=>!!a.lifts.length-!!b.lifts.length),M=O.flatMap(r=>r.muscles),max=Math.max(...M.flatMap(weeks));
  return `<h1>All muscles</h1><p class="sub">Last 12 weeks. ${M.filter(m=>since(m.days)<7&&m.days.length).length} of ${M.length} trained this week.</p><div class="jump">${O.map(r=>`<button data-to="${r.id}">${r.name}</button>`).join('')}</div>
@@ -120,13 +120,15 @@ function trend(sets,now){const P=[];let every=0;for(const [lift,h] of group(sets
    return {trend:Math.round(1000*(Math.exp(tot)-1))/10,state:Math.abs(tot)<.02||Math.abs(s)<tcrit(dof)*se?'steady':s>0?'up':'down'}}}
  return {trend:null,state:every>=5&&P.length<every/2?'low':'few'}}
 const interp=(x,xs,ys)=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(ys[i]-ys[i-1])*(x-xs[i-1])/(xs[i]-xs[i-1]);return ys.at(-1)};
-const epley=(w,r)=>r==1?w:w*(1+r/30),ZONE=['Below Beginner','Beginner','Novice','Intermediate','Advanced','Elite'];
+const epley=(w,r)=>r==1?w:w*(1+r/30);
+// level 1 to 10, one for each 10% of lifters you are stronger than; scores run 0 to 5, where 1 to 5 are the 5th, 20th, 50th, 80th and 95th percentile lines
+const tenth=a=>Math.min(10,Math.floor(a.reduce((t,s)=>t+interp(s,[0,1,2,3,4,5],[0,5,20,50,80,95]),0)/a.length/10+1e-9)+1);
 function bestMax(g){const v=g.filter(s=>s.w>0&&s.r>=1&&s.r<=15),m=a=>a.length?Math.max(...a.map(s=>epley(s.w,s.r))):null,a=m(v.filter(s=>s.r<=10)),b=m(v.filter(s=>s.r>10));return b!=null&&(a==null||b>1.05*a)?b:a}
 function level(q,byEx,end,bw){if(!q)return null;const g=q.ex.flatMap(e=>byEx.get(e)||[]).filter(s=>s.type!='warmup').map(s=>({...s,w:s.w==null?null:s.w*q.factor}));
  const cur=g.filter(s=>s.n>=end-183),old=!cur.length||q.mode=='w'&&bestMax(cur)==null,use=old?g.filter(s=>s.n>=end-365):cur;if(!use.length)return null;
  const v=q.mode=='w'?bestMax(use):Math.max(...use.map(s=>(q.mode=='r'?s.r:s.w)||0));if(!(v>0))return null;
  const cuts=q.std[0][1].map((_,i)=>interp(bw,q.std.map(r=>r[0]),q.std.map(r=>r[1][i]))),L=v<=cuts[4]?interp(v,[0,...cuts],[0,1,2,3,4,5]):5;
- return {zone:ZONE[Math.min(5,Math.floor(L))],sure:!old&&!q.rough&&new Set(cur.map(s=>s.n)).size>=4}}
+ return {score:Math.round(L*1000)/1000,sure:!old&&!q.rough&&new Set(cur.map(s=>s.n)).size>=4}}
 return function(S,now){
  const X=[];for(const [,t,xs] of S.w){const d=localDay(t),n=dayNum(d);for(const [tid,ex,sets] of xs)for(const [type,w,r,dur] of sets)X.push({d,n,ex,type,w,r,dur,et:S.t[tid]})}
  if(!X.length)return null;
@@ -145,9 +147,9 @@ return function(S,now){
  out.forEach((R,i)=>{for(const m of C.regions[i].muscles){const mine=names.filter(e=>got[e][m]),sets=new Map();
    for(const e of mine)for(const s of byEx.get(e))if(work(s)&&s.n>=end-200)sets.set(s.d,(sets.get(s.d)||0)+got[e][m]);
    const days=uniq([...mine.filter(e=>got[e][m]==1).flatMap(e=>byEx.get(e).map(s=>s.d)),...(listed[m]||[])]);
-   const Ls=parts(m).map(p=>level(C.levels[p],byEx,end,bw)).filter(Boolean),L=new Set(Ls.map(l=>l.zone)).size==1?Ls[0]:null;
+   const Ls=parts(m).map(p=>level(C.levels[p],byEx,end,bw)).filter(Boolean);
    const t=C.combine[m]?{state:'few',trend:null}:trend(names.filter(e=>mus[e][m]==1).flatMap(e=>byEx.get(e)).filter(work),now);
-   R.muscles.push({id:m,name:C.names[m],days:days.slice(-60),sets:[...sets].sort((a,b)=>cmp(a[0],b[0])),...t,level:L&&L.zone,sure:!!(L&&Ls.every(l=>l.sure))})}
+   R.muscles.push({id:m,name:C.names[m],days:days.slice(-60),sets:[...sets].sort((a,b)=>cmp(a[0],b[0])),...t,level:Ls.length?tenth(Ls.map(l=>l.score)):null,sure:!!Ls.length&&Ls.every(l=>l.sure)})}
   for(const l of R.lifts)l.rest=uniq([...R.muscles.filter(x=>l.need.includes(x.id)).flatMap(x=>x.days.slice(-20)),...l.days.slice(-20)]).slice(-20)});
  return {upto,regions:out,ex:EX}}})();
 // Fetches workouts from Hevy and keeps them on this phone. Only ever reads from Hevy.
